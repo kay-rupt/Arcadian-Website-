@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcadian - six games, one arcade</title>
+<meta name="description" content="Arcadian: Breakout, Connect Four with a CPU opponent, Guess the Flag, Guess the Number, Hangman and Minesweeper. C++ compiled to WebAssembly, playable right here.">
+<meta name="theme-color" content="#fff1f8">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<!-- ============================ LANDING ============================ -->
+<div id="landing">
+  <header class="nav">
+    <a class="brand" href="./">ARCADIAN</a>
+    <nav>
+      <a href="#games">Games</a>
+      <a href="#how">How to play</a>
+      <a href="#about">About</a>
+      <a class="pill" href="?play=1">Play now</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">C++ &middot; WebAssembly &middot; no install</p>
+      <h1 class="title" aria-label="Arcadian">
+        <span style="--i:0">A</span><span style="--i:1">R</span><span style="--i:2">C</span><span style="--i:3">A</span><span style="--i:4">D</span><span style="--i:5">I</span><span style="--i:6">A</span><span style="--i:7">N</span>
+      </h1>
+      <p class="lead">Six classic games in one very colourful arcade. Smooth 24-bit graphics, particles, a Connect Four computer opponent, three difficulty levels in every game, and records that stay in your browser.</p>
+      <div class="cta">
+        <a class="btn primary" href="?play=1">Play the full arcade</a>
+        <a class="btn ghost" href="#games">Pick a game</a>
+      </div>
+      <ul class="chips">
+        <li>Keyboard &amp; mouse</li><li>Works on phones</li><li>Three themes</li><li>Sound effects</li><li>Per-difficulty records</li>
+      </ul>
+    </section>
+
+    <section id="games" class="section">
+      <h2>Choose your game</h2>
+      <p class="sub">Each one opens straight into its name and difficulty screens. Press ESC inside to get back to the arcade menu.</p>
+      <div class="cards">
+
+        <article class="card" style="--c1:#ff62a0;--c2:#ffa032">
+          <svg viewBox="0 0 64 64" class="icon" aria-hidden="true">
+            <rect x="6" y="8" width="11" height="6" rx="2" fill="#ff62a0"/><rect x="19" y="8" width="11" height="6" rx="2" fill="#ffa032"/><rect x="32" y="8" width="11" height="6" rx="2" fill="#28b8a6"/><rect x="45" y="8" width="11" height="6" rx="2" fill="#7a5cff"/>
+            <rect x="6" y="17" width="11" height="6" rx="2" fill="#28b8a6"/><rect x="19" y="17" width="11" height="6" rx="2" fill="#7a5cff"/><rect x="32" y="17" width="11" height="6" rx="2" fill="#ff62a0"/><rect x="45" y="17" width="11" height="6" rx="2" fill="#ffa032"/>
+            <circle cx="36" cy="38" r="4.5" fill="#ff62a0"/><rect x="20" y="52" width="26" height="5" rx="2.5" fill="#7a5cff"/>
+          </svg>
+          <h3>Breakout</h3>
+          <p>Real-time brick breaker with power-ups, combos, screen shake and a glowing ball trail.</p>
+          <div class="tags"><span>Easy</span><span>Normal</span><span>Hard</span></div>
+          <a class="btn play" href="?game=0">Play Breakout</a>
+        </article>
+
+        <article class="card" style="--c1:#7a5cff;--c2:#ff62a0">
+          <svg viewBox="0 0 64 64" class="icon" aria-hidden="true">
+            <rect x="6" y="10" width="52" height="46" rx="9" fill="#7a5cff"/>
+            <circle cx="19" cy="23" r="5.5" fill="#fff"/><circle cx="32" cy="23" r="5.5" fill="#ff62a0"/><circle cx="45" cy="23" r="5.5" fill="#fff"/>
+            <circle cx="19" cy="35" r="5.5" fill="#ffd166"/><circle cx="32" cy="35" r="5.5" fill="#ff62a0"/><circle cx="45" cy="35" r="5.5" fill="#fff"/>
+            <circle cx="19" cy="47" r="5.5" fill="#ff62a0"/><circle cx="32" cy="47" r="5.5" fill="#ffd166"/><circle cx="45" cy="47" r="5.5" fill="#ffd166"/>
+          </svg>
+          <h3>Connect Four</h3>
+          <p>Shaded discs with a bouncing drop. Play a friend, or take on a computer that thinks up to six moves ahead.</p>
+          <div class="tags"><span>2 players</span><span>CPU Easy</span><span>CPU Normal</span><span>CPU Hard</span></div>
+          <a class="btn play" href="?game=1">Play Connect Four</a>
+        </article>
+
+        <article class="card" style="--c1:#28b8a6;--c2:#7a5cff">
+          <svg viewBox="0 0 64 64" class="icon" aria-hidden="true">
+            <rect x="10" y="6" width="4" height="52" rx="2" fill="#b89cff"/>
+            <path d="M14 10 C26 4 34 16 54 10 L54 26 C34 32 26 20 14 26 Z" fill="#28b8a6"/>
+            <path d="M14 18 C26 12 34 24 54 18 L54 26 C34 32 26 20 14 26 Z" fill="#fff"/>
+            <circle cx="34" cy="19" r="5" fill="#ff62a0" opacity=".92"/>
+          </svg>
+          <h3>Guess the Flag</h3>
+          <p>Flags start as blurry pixels and sharpen up. Name the country before it comes into focus.</p>
+          <div class="tags"><span>Easy</span><span>Medium</span><span>Hard + timer</span></div>
+          <a class="btn play" href="?game=2">Play Guess the Flag</a>
+        </article>
+
+        <article class="card" style="--c1:#ffa032;--c2:#ff62a0">
+          <svg viewBox="0 0 64 64" class="icon" aria-hidden="true">
+            <rect x="8" y="8" width="48" height="48" rx="12" fill="#ffd166"/>
+            <text x="32" y="45" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="34" fill="#ff62a0">?</text>
+            <path d="M14 14 l4 -5 l4 5 z M50 50 l-4 5 l-4 -5 z" fill="#28b8a6"/>
+          </svg>
+          <h3>Guess the Number</h3>
+          <p>A range bar and a heat meter tell you how close you are. Hot, cold, higher, lower.</p>
+          <div class="tags"><span>1-50</span><span>1-100</span><span>1-1000</span></div>
+          <a class="btn play" href="?game=3">Play Guess the Number</a>
+        </article>
+
+        <article class="card" style="--c1:#ff62a0;--c2:#7a5cff">
+          <svg viewBox="0 0 64 64" class="icon" aria-hidden="true">
+            <path d="M8 58 H34 M16 58 V8 H42 V16" stroke="#7a5cff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="42" cy="22" r="6" stroke="#ff62a0" stroke-width="3.5" fill="none"/>
+            <path d="M42 28 V42 M42 32 L35 38 M42 32 L49 38 M42 42 L36 52 M42 42 L48 52" stroke="#ff62a0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <rect x="46" y="52" width="12" height="6" rx="2" fill="#28b8a6"/>
+          </svg>
+          <h3>Hangman</h3>
+          <p>A swinging pixel gallows, letter tiles and a clickable on-screen keyboard. Hints when you need them.</p>
+          <div class="tags"><span>Easy</span><span>Medium</span><span>Hard</span></div>
+          <a class="btn play" href="?game=4">Play Hangman</a>
+        </article>
+
+        <article class="card" style="--c1:#28b8a6;--c2:#ffa032">
+          <svg viewBox="0 0 64 64" class="icon" aria-hidden="true">
+            <rect x="6" y="6" width="23" height="23" rx="5" fill="#b9eee6"/><rect x="35" y="6" width="23" height="23" rx="5" fill="#b9eee6"/>
+            <rect x="6" y="35" width="23" height="23" rx="5" fill="#b9eee6"/><rect x="35" y="35" width="23" height="23" rx="5" fill="#ffd9b0"/>
+            <path d="M16 12 V24 M16 12 L25 16 L16 20" stroke="#ff62a0" stroke-width="3" fill="#ff62a0" stroke-linejoin="round"/>
+            <circle cx="46.500" cy="46.500" r="6" fill="#7a5cff"/>
+            <path d="M46.500 37 V56 M37 46.500 H56 M40 40 L53 53 M53 40 L40 53" stroke="#7a5cff" stroke-width="2.200" stroke-linecap="round"/>
+            <text x="17.500" y="52" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="16" fill="#28b8a6">2</text>
+          </svg>
+          <h3>Minesweeper</h3>
+          <p>Mouse or keyboard, chording, a safe first click and a chain-reaction explosion when it goes wrong.</p>
+          <div class="tags"><span>5 x 5</span><span>7 x 7</span><span>9 x 9</span></div>
+          <a class="btn play" href="?game=5">Play Minesweeper</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="how" class="section how">
+      <h2>How to play</h2>
+      <div class="how-grid">
+        <div class="panel">
+          <h3>Keyboard</h3>
+          <dl>
+            <dt>Arrow keys</dt><dd>move and select</dd>
+            <dt>Enter</dt><dd>confirm</dd>
+            <dt>Esc</dt><dd>go back</dd>
+            <dt>T</dt><dd>change theme (main menu)</dd>
+            <dt>M</dt><dd>mute or unmute</dd>
+            <dt>P</dt><dd>pause Breakout</dd>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>Mouse &amp; touch</h3>
+          <p>Everything is clickable: menus, the Hangman keyboard, Minesweeper tiles and the Breakout paddle (it follows your pointer). On a phone, tap the screen and use the touch pad under it. Landscape gives the biggest picture.</p>
+        </div>
+        <div class="panel">
+          <h3>Records</h3>
+          <p>Every game keeps a separate best score for each difficulty. They are stored in this browser (local storage), so they stay after you close the tab, but they do not travel between devices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <h2>About</h2>
+      <p>Arcadian began as a plain text-menu console game collection written in C++. It was then enhanced with AI assistance (Claude, by Anthropic): a custom 24-bit colour renderer, animated scenes, a minimax Connect Four opponent, difficulty levels and saved records. The exact same C++ source builds as a Windows console program and, through Emscripten, as the WebAssembly you are playing here.</p>
+    </section>
+  </main>
+
+  <footer class="foot">Arcadian &middot; C++ &rarr; WebAssembly</footer>
+</div>
+
+<!-- ============================== STAGE ============================== -->
+<div id="stage" hidden>
+  <header class="stagebar">
+    <a class="brand small" href="./">ARCADIAN</a>
+    <span id="nowplaying" class="now">Full arcade</span>
+    <div class="actions">
+      <button type="button" id="btnSound" title="Mute or unmute (M)">Sound</button>
+      <button type="button" id="btnPad" title="Show or hide the touch pad">Touch pad</button>
+      <button type="button" id="btnFull" title="Fullscreen">Fullscreen</button>
+      <a class="btn small" href="./">Exit</a>
+    </div>
+  </header>
+
+  <p class="rotate" id="rotate">Turn your phone sideways for a much bigger screen.</p>
+
+  <div id="screenwrap" class="screenwrap">
+    <canvas id="screen" width="1120" height="720" tabindex="0" aria-label="Arcadian game screen"></canvas>
+    <div id="loading" class="loading"><div class="spin"></div><p>Loading the arcade...</p></div>
+    <div id="done" class="loading" hidden><p>Thanks for playing!</p><a class="btn primary" href="./">Back to Arcadian</a></div>
+    <div id="fail" class="loading" hidden><p id="failmsg">Something went wrong while loading.</p><a class="btn primary" href="./">Back</a></div>
+  </div>
+
+  <div id="pad" class="pad" hidden>
+    <div class="dpad">
+      <button type="button" data-vk="38" data-ch="0" data-rep="1" class="u" aria-label="Up">&#9650;</button>
+      <button type="button" data-vk="37" data-ch="0" data-rep="1" class="l" aria-label="Left">&#9664;</button>
+      <button type="button" data-vk="39" data-ch="0" data-rep="1" class="r" aria-label="Right">&#9654;</button>
+      <button type="button" data-vk="40" data-ch="0" data-rep="1" class="d" aria-label="Down">&#9660;</button>
+    </div>
+    <div class="mid">
+      <button type="button" data-vk="80" data-ch="112">P</button>
+      <button type="button" data-vk="84" data-ch="116">T</button>
+      <button type="button" data-vk="9" data-ch="9">Tab</button>
+      <button type="button" id="btnKbd" class="wide">Keyboard</button>
+    </div>
+    <div class="acts">
+      <button type="button" data-vk="27" data-ch="27" class="esc">Esc</button>
+      <button type="button" data-vk="32" data-ch="32">Space</button>
+      <button type="button" data-vk="13" data-ch="13" class="ok">Enter</button>
+    </div>
+  </div>
+  <input id="kbd" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Keyboard input">
+
+  <section class="stagehelp">
+    <span><b>Arrows</b> move</span><span><b>Enter</b> confirm</span><span><b>Esc</b> back</span><span><b>T</b> theme</span><span><b>M</b> mute</span><span><b>Mouse</b> works everywhere</span>
+  </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
